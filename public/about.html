@@ -29,8 +29,13 @@
     footer { border-top: 1px solid #D8E6DC; margin-top: 3rem; padding-top: 1.5rem; text-align: center; font-size: 0.9rem; color: #64748B; }
     footer a { margin: 0 0.5rem; }
   </style>
+  <link rel="stylesheet" href="/pond-fonts.css" />
+  <link rel="stylesheet" href="/pond-bg.css" />
+  <style>:root{--pond-display:'Source Serif 4', Georgia, serif} body{background:linear-gradient(160deg,#0e3a3f,#166068 55%,#092a2e) !important} h1,h2,h3{font-family:var(--pond-display);letter-spacing:0.01em}</style>
 </head>
 <body>
+  <canvas class="pond-bg-canvas" data-scene="about" aria-hidden="true"></canvas>
+  <div class="pond-scrim" aria-hidden="true"></div>
   <div class="container">
     <header>
       <a href="/"><strong>PondCo</strong> · The Pond Owner's Hub</a>
@@ -56,5 +61,6 @@
       <p>© 2026 PondCo (pondco.online)</p>
     </footer>
   </div>
+  <script src="/pond-bg.js" defer></script>
 </body>
 </html>

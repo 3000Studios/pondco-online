@@ -1,0 +1,26 @@
+/* PondCo V3 live backgrounds — canvas layer + static gradient fallback + scrim.
+   The canvas sits fixed behind all content; the light scrim keeps body text
+   at >= 4.5:1 contrast over every animation frame. No layout shift: the layer
+   is position:fixed and out of flow. */
+/* Negative z-index: the layers paint above the body's own gradient
+   background but below every in-flow content element, whatever wrapper
+   a page uses — no content can be covered and no layout shifts. */
+.pond-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  display: block;
+}
+.pond-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--pond-scrim, rgba(247, 246, 240, 0.84));
+}
+@media (prefers-reduced-motion: reduce) {
+  .pond-bg-canvas { animation: none !important; }
+}

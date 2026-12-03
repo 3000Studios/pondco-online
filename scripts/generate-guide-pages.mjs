@@ -19,7 +19,27 @@ function esc(value) {
     .replaceAll('"', '&quot;')
 }
 
-function page({ title, description, canonical, type = 'website', body }) {
+
+// V3 live backgrounds: per-route UNIQUE scene + display font + palette.
+// Each route answers to its own subject; no shared house look. Fonts are
+// self-hosted Google Fonts (OFL) in public/fonts/, see public/pond-fonts.css.
+// Scene engine: public/pond-bg.js (procedural canvas, self-authored).
+const ROUTE_META = {
+  'home': { font: "'Fraunces', Georgia, serif", grad: 'linear-gradient(160deg,#0b3d3a,#0e5a52 55%,#08302e)' },
+  'guides-index': { font: "'Sora', 'Trebuchet MS', sans-serif", grad: 'linear-gradient(160deg,#0d4034,#14604a 55%,#0a2e26)' },
+  'build-a-backyard-pond': { font: "'Oswald', 'Arial Narrow', sans-serif", grad: 'linear-gradient(160deg,#14382b,#1d5c40 55%,#0c271c)' },
+  'pond-algae-control': { font: "'Bricolage Grotesque', 'Trebuchet MS', sans-serif", grad: 'linear-gradient(160deg,#123d16,#1e6b24 55%,#0a260d)' },
+  'size-a-pond-pump': { font: "'Space Grotesk', 'Courier New', monospace", grad: 'linear-gradient(160deg,#0a3550,#0f5d84 55%,#062238)' },
+  'koi-pond-basics': { font: "'Shippori Mincho', Georgia, serif", grad: 'linear-gradient(160deg,#0b3542,#10586b 55%,#072530)' },
+  'pond-liners-vs-preformed-shells': { font: "'Archivo', Verdana, sans-serif", grad: 'linear-gradient(160deg,#26303a,#3d4f5e 55%,#171f26)' },
+  'winterizing-your-pond': { font: "'Cormorant Garamond', Georgia, serif", grad: 'linear-gradient(160deg,#274b63,#48779a 55%,#16293a)' },
+  'gear': { font: "'Barlow Condensed', 'Arial Narrow', sans-serif", grad: 'linear-gradient(160deg,#0d2f45,#14506e 55%,#081e2e)' },
+  'books': { font: "'Playfair Display', Georgia, serif", grad: 'linear-gradient(160deg,#2e4034,#476b4f 55%,#1c2b21)' },
+}
+function metaFor(scene) { return ROUTE_META[scene] || ROUTE_META['home'] }
+
+function page({ title, description, canonical, type = 'website', body, scene = 'home' }) {
+  const meta = metaFor(scene)
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -42,9 +62,12 @@ function page({ title, description, canonical, type = 'website', body }) {
   <meta name="google-adsense-account" content="ca-pub-5800977493749262">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5800977493749262" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/acss-3000.css" />
-  <style>:root{--acss-brand:oklch(0.56 0.11 192);--acss-brand-2:oklch(0.62 0.12 155)}</style>
+  <link rel="stylesheet" href="/pond-fonts.css" />
+  <link rel="stylesheet" href="/pond-bg.css" />
+  <style>:root{--acss-brand:oklch(0.56 0.11 192);--acss-brand-2:oklch(0.62 0.12 155);--pond-display:${meta.font}}</style>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F7F6F0; color: #334155; line-height: 1.7; margin: 0; padding: 2rem 1.5rem; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: ${meta.grad}; color: #334155; line-height: 1.7; margin: 0; padding: 2rem 1.5rem; }
+    h1, h2, h3 { font-family: var(--pond-display); letter-spacing: 0.01em; }
     .container { max-width: 800px; margin: 0 auto; }
     header { border-bottom: 1px solid #D8E6DC; padding-bottom: 1rem; margin-bottom: 2rem; display: flex; justify-content: space-between; }
     a { color: #0C6B5C; text-decoration: none; }
@@ -57,6 +80,8 @@ function page({ title, description, canonical, type = 'website', body }) {
   </style>
 </head>
 <body>
+  <canvas class="pond-bg-canvas" data-scene="${scene}" aria-hidden="true"></canvas>
+  <div class="pond-scrim" aria-hidden="true"></div>
   <div class="acss-progress" aria-hidden="true"></div>
   <div class="container">
     <header>
@@ -72,6 +97,7 @@ ${body}
       <p>&copy; 2026 PondCo (pondco.online)</p>
     </footer>
   </div>
+  <script src="/pond-bg.js" defer></script>
 </body>
 </html>
 `
@@ -118,6 +144,7 @@ fs.writeFileSync(
     description:
       'All PondCo guides: building a backyard pond, algae control, pump sizing math, koi basics, liners vs preformed shells, and winterizing checklists.',
     canonical: `${ORIGIN}/guides`,
+    scene: 'guides-index',
     body: guidesIndexBody,
   }),
 )
@@ -129,6 +156,7 @@ for (const guide of guides) {
       description: guide.description,
       canonical: `${ORIGIN}/guides/${guide.slug}`,
       type: 'article',
+      scene: guide.slug,
       body: guideBody(guide),
     }),
   )
@@ -184,6 +212,7 @@ fs.writeFileSync(
     description:
       'Buying criteria for pond pumps, liners, filter systems, UV clarifiers and sterilizers, skimmers, and aeration kits: what to look for, what to avoid, and how the ratings mislead.',
     canonical: `${ORIGIN}/gear`,
+    scene: 'gear',
     body: gearBody,
   }),
 )
@@ -254,6 +283,7 @@ fs.writeFileSync(
     description:
       'Straight answers for building, maintaining, and fixing backyard ponds and water gardens — sizing math, seasonal checklists, and honest gear criteria.',
     canonical: `${ORIGIN}/`,
+    scene: 'home',
     body: homeBody,
   }),
 )
@@ -287,6 +317,7 @@ fs.writeFileSync(
     description:
       "PondCo's own books on Amazon: The Pond Care Handbook (Kindle eBook and paperback) and The Pond Care Logbook (paperback).",
     canonical: `${ORIGIN}/books`,
+    scene: 'books',
     body: booksBody,
   }),
 )

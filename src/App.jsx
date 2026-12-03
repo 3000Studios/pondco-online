@@ -428,13 +428,23 @@ function NotFound() {
   )
 }
 
+const ROUTE_FONTS = { '/': "'Fraunces', Georgia, serif", '/guides': "'Sora', 'Trebuchet MS', sans-serif", '/gear': "'Barlow Condensed', 'Arial Narrow', sans-serif", '/books': "'Playfair Display', Georgia, serif", '/about': "'Source Serif 4', Georgia, serif", '/contact': "'Bitter', Georgia, serif", '/privacy': "'IBM Plex Sans', Verdana, sans-serif", '/terms': "'Libre Baskerville', Georgia, serif", '/cookies': "'Nunito', 'Trebuchet MS', sans-serif" }
+const GUIDE_FONTS = { 'build-a-backyard-pond': "'Oswald', 'Arial Narrow', sans-serif", 'pond-algae-control': "'Bricolage Grotesque', 'Trebuchet MS', sans-serif", 'size-a-pond-pump': "'Space Grotesk', 'Courier New', monospace", 'koi-pond-basics': "'Shippori Mincho', Georgia, serif", 'pond-liners-vs-preformed-shells': "'Archivo', Verdana, sans-serif", 'winterizing-your-pond': "'Cormorant Garamond', Georgia, serif" }
 function Layout() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
   useEffect(() => setOpen(false), [location.pathname])
+  useEffect(() => {
+    const p = location.pathname
+    const slug = p.startsWith('/guides/') ? p.slice('/guides/'.length) : null
+    const scene = slug || (p === '/' ? 'home' : p === '/guides' ? 'guides-index' : p.slice(1))
+    if (window.PondBG) window.PondBG.setScene(scene)
+    const font = (slug && GUIDE_FONTS[slug]) || ROUTE_FONTS[p] || "'Special Elite', 'Courier New', monospace"
+    document.documentElement.style.setProperty('--pond-display', font)
+  }, [location.pathname])
   const links = [['Home', '/'], ['Guides', '/guides'], ['Books', '/books'], ['Gear Hub', '/gear'], ['About', '/about'], ['Contact', '/contact']]
   return (
-    <div className="min-h-screen bg-[#F7F6F0] text-slate-800">
+    <div className="min-h-screen text-slate-800">
       <header className="border-b border-emerald-900/10 bg-white/95">
         <nav className="mx-auto flex min-h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Primary navigation">
           <Link className="text-lg font-bold tracking-wide text-emerald-950" to="/">PONDCO <span className="font-semibold text-teal-700">· The Pond Owner's Hub</span></Link>

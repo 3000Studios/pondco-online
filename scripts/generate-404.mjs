@@ -69,5 +69,9 @@ if (!/<div id="root"><\/div>/.test(html)) {
 }
 html = html.replace(/<div id="root"><\/div>/, `<div id="root">${inner}</div>`)
 
+html = html
+  .replace('data-scene="home"', 'data-scene="notfound"')
+  .replace("--pond-display:'Fraunces', Georgia, serif", "--pond-display:'Special Elite', 'Courier New', monospace")
+  .replace('linear-gradient(160deg,#0b3d3a,#0e5a52 55%,#08302e)', 'linear-gradient(160deg,#1c2b26,#2c4438 55%,#101b16)')
 fs.writeFileSync(path.join(distRoot, '404.html'), html)
 console.log('generate-404: wrote dist/404.html')
