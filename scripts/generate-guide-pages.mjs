@@ -226,7 +226,7 @@ const homePaths = [
 const homeBooks = [
   { asin: 'B0HN64L3ZZ', title: 'The Pond Care Handbook', format: 'Kindle eBook', note: 'The complete backyard pond and water-garden handbook — building, stocking, seasonal care, and fixing problems, in one place.' },
   { asin: 'B0HN56D93D', title: 'The Pond Care Handbook', format: 'Paperback', note: 'The same complete handbook in print — the copy that lives by the pond, not on a phone screen.' },
-  { asin: 'B0HN51TGWF', title: 'The Pond Care Logbook', format: 'Paperback', note: 'A working logbook for pond keepers: water tests, treatments, livestock, and seasonal jobs, recorded season after season. Not the same book as the IngramSpark title "The Backyard Pond Log Book".' },
+  { asin: 'B0HN51TGWF', title: 'The Pond Care Logbook', format: 'Paperback', note: 'A working logbook for pond keepers: water tests, treatments, livestock, and seasonal jobs, recorded season after season.' },
 ]
 
 const homeBody = `      <p class="eyebrow">The Pond Owner's Hub</p>
